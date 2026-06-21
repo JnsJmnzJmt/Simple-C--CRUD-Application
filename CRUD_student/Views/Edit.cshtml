@@ -1,0 +1,83 @@
+﻿@model CRUD_student.Models.EditStudentViewModel
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div style="max-width: 500px; margin: 0 auto;">
+
+    @if (Model is null)
+    {
+        <p>Student not found.</p>
+        <a asp-controller="Students" asp-action="List" class="btn btn-secondary">Back to List</a>
+    }
+    else
+    {
+        <h2>Edit Student</h2>
+
+        <form asp-controller="Students" asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="StudentNo" class="form-label">Student No.</label>
+                <input asp-for="StudentNo" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label">First Name</label>
+                <input asp-for="FirstName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label">Last Name</label>
+                <input asp-for="LastName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Sex" class="form-label">Sex</label>
+                <select asp-for="Sex" class="form-select" required>
+                    <option value="">Select Sex</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Birthdate" class="form-label">Birthdate</label>
+                <input asp-for="Birthdate" type="date" class="form-control" value="@Model.Birthdate.ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Course" class="form-label">Course</label>
+                <input asp-for="Course" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="YearLevel" class="form-label">Year Level</label>
+                <select asp-for="YearLevel" class="form-select" required>
+                    <option value="">Select Year Level</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Section" class="form-label">Section</label>
+                <input asp-for="Section" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-controller="Students" asp-action="List" class="btn btn-secondary">Cancel</a>
+        </form>
+
+        <hr class="my-4" />
+
+        <form asp-controller="Students" asp-action="Delete" method="post"
+              onsubmit="return confirm('Sigurado ka bang gusto mong i-delete ang student na ito?');">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    }
+</div>

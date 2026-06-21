@@ -1,0 +1,53 @@
+﻿@model List<CRUD_student.Models.Entities.Student>
+
+@{
+    ViewData["Title"] = "All Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>All Students</h2>
+    <a class="btn btn-primary" asp-controller="Students" asp-action="Add">Add</a>
+</div>
+
+@if (Model is null || !Model.Any())
+{
+    <p>Wala pang students. I-click ang "Add" para makagawa ng una.</p>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Student No.</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Sex</th>
+                <th>Birthdate</th>
+                <th>Course</th>
+                <th>Year Level</th>
+                <th>Section</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.Id</td>
+                    <td>@student.StudentNo</td>
+                    <td>@student.FirstName</td>
+                    <td>@student.LastName</td>
+                    <td>@student.Sex</td>
+                    <td>@student.Birthdate.ToString("yyyy-MM-dd")</td>
+                    <td>@student.Course</td>
+                    <td>@student.YearLevel</td>
+                    <td>@student.Section</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Students" asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
